@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>BALLxPIT 原版資料圖鑑</title>
+  <meta name="description" content="BALLxPIT 原版匯出資產的角色、英雄球、被動、關卡、敵人與道具索引。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span><span>BALL<span class="brand-x">X</span>PIT <small>原版資料圖鑑</small></span></div>
+    <span class="top-note">本機檢視 · 原版匯出資料</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ORIGINAL GAME DATA</p>
+        <h1>從系統到每一件裝備，<br><em>看見原版的結構。</em></h1>
+        <p>依 Unity 匯出的資料、圖集 Sprite ID 與程式列舉建立。圖像保留原版比例；點開卡片可查看原始資產路徑與描述。</p>
+        <div class="hero-metrics" id="heroMetrics"></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><img id="heroPortrait" alt=""><div class="hero-art-caption">ORIGINAL ASSET / CHARACTER PORTRAIT</div></div>
+    </section>
+
+    <section class="systems" aria-labelledby="systemsTitle">
+      <div class="section-heading"><div><p class="eyebrow">SYSTEM MAP</p><h2 id="systemsTitle">遊戲系統</h2></div><p>依原版類別及資料分組；數量是資料槽位，不代表重建版完成度。</p></div>
+      <div class="system-grid" id="systemsGrid"></div>
+    </section>
+
+    <section class="collection" aria-labelledby="collectionTitle">
+      <div class="section-heading"><div><p class="eyebrow">ASSET INDEX</p><h2 id="collectionTitle">資料與美術資產</h2></div><p id="resultCount" role="status"></p></div>
+      <div class="toolbar">
+        <label class="search"><span class="visually-hidden">搜尋資料</span><input id="searchInput" type="search" placeholder="搜尋名稱、描述、資產檔名…" autocomplete="off"></label>
+        <div class="filters" id="filters" role="group" aria-label="資料類別"></div>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="empty" id="empty" hidden>找不到符合的項目。</p>
+    </section>
+
+    <section class="notes">
+      <h2>資料判讀說明</h2>
+      <div><p><strong>原版資產</strong>　角色、英雄球、被動、建築及關卡圖像由 Unity 資產中的 GUID 與 Sprite fileID 對應並裁切。敵人與部分拾取物使用名稱對應的原版獨立貼圖。</p><p><strong>空白圖像</strong>　該資料沒有可確認的獨立圖像引用；不以自製圖像填補。Spinach 的 Icon 在原版就是空值，顯示原版問號後備圖。</p><p><strong>中文與數值</strong>　英雄球、被動和角色優先使用原版繁中語系；逐級敘述由 Odin 數值依原版 <code>UpgradeInfo.ApplyParams</code> 規則代入。屬性表使用中文名稱及遊戲顯示單位。建築若需目前存量或通關紀錄，會明示為動態值；圖鑑不會杜撰存檔中的數字。</p></div>
+    </section>
+  </main>
+
+  <footer>來源：BALLxPITOriginal/ExportedProject · 本頁僅供本機逆向盤點，未驗證重建版逐項功能。</footer>
+  <dialog id="detail"><button class="close" id="closeDetail" aria-label="關閉詳細資料">×</button><div id="detailBody"></div></dialog>
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
