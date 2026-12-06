@@ -1,5 +1,6 @@
 (() => {
   const items = window.ORIGINAL_CATALOG || [];
+  const systemDetails = window.ORIGINAL_SYSTEMS || [];
   const categories = [
     { key: 'characters', label: '角色', detail: '角色特性、初始裝備與角色 Prefab' },
     { key: 'levels', label: '關卡', detail: '場地、波次、Boss、回合時間與經驗倍率' },
@@ -12,12 +13,12 @@
     { key: 'resources', label: '資源', detail: '金幣、麥、木與石' }
   ];
   const otherSystems = [
-    ['戰局流程', '選角、選關、進關、波次、勝負、結算與返基地'],
-    ['升級／融合', '經驗升級、重抽、放逐、融合、進化與配方'],
-    ['狀態／數值', '25 種敵人狀態、5 種玩家狀態、9 種球體範圍效果'],
+    ['戰局流程', '選角、選關、進關、波次、勝負、結算與返基地', 'battle'],
+    ['升級／融合', '經驗升級、重抽、放逐、融合、進化與配方', 'upgrade'],
+    ['狀態／數值', '25 種敵人狀態、5 種玩家狀態、9 種球體範圍效果', 'stats'],
     ['介面／存檔', 'HUD、圖鑑、教學、設定、解鎖、存檔與讀檔'],
     ['視聽／輸入', '音效事件、特效、材質、滑鼠、控制器與觸控'],
-    ['成就／平台', '63 個成就列舉槽位與排行榜等周邊功能']
+    ['成就／平台', '63 個成就列舉槽位與排行榜等周邊功能', 'platform']
   ];
   const counts = Object.fromEntries(categories.map(c => [c.key, items.filter(x => x.category === c.key).length]));
   const byId = id => document.getElementById(id);
@@ -58,9 +59,35 @@
     append(card, node('span', 'serial', String(counts[c.key])), node('strong', '', c.label), node('p', '', c.detail));
     card.addEventListener('click', () => choose(c.key)); byId('systemsGrid').append(card);
   }
-  for (const [name, detail] of otherSystems) {
-    const card = node('article', 'system-card');
+  for (const [name, detail, id] of otherSystems) {
+    const card = node(id ? 'a' : 'article', 'system-card');
+    if (id) card.href = `systems.html#${id}`;
     append(card, node('span', 'serial', '◆'), node('strong', '', name), node('p', '', detail)); byId('systemsGrid').append(card);
+  }
+  for (const system of systemDetails) {
+    const article = node('article', 'system-detail'); article.id = `system-${system.id}`;
+    append(article, node('h3', '', system.title), node('p', 'system-lead', system.lead));
+    const flow = node('ol', 'system-flow');
+    for (const step of system.flow) flow.append(node('li', '', step));
+    article.append(flow);
+    for (const group of system.groups) {
+      const block = node('div', 'system-detail-group');
+      block.append(node('h4', '', group.heading));
+      const list = node('ul');
+      for (const point of group.points) list.append(node('li', '', point));
+      block.append(list); article.append(block);
+    }
+    const sources = node('details', 'system-sources');
+    sources.append(node('summary', '', `原版依據（${system.sources.length} 個檔案）`));
+    const sourceList = node('ul');
+    for (const source of system.sources) {
+      const li = node('li'), link = node('a', '', source);
+      link.href = `../../../../BALLxPITOriginal/ExportedProject/${source}`;
+      li.append(link); sourceList.append(li);
+    }
+    sources.append(sourceList); article.append(sources);
+    article.append(node('p', 'system-limit', `驗收界線：${system.limit}`));
+    byId('systemDetails').append(article);
   }
   for (const c of [{ key: 'all', label: '全部' }, ...categories]) {
     const button = node('button', 'filter', c.label + (c.key === 'all' ? '' : ` ${counts[c.key]}`));
